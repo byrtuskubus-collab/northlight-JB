@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Helpdesk – Northlight Studio</title>
+  <link rel="stylesheet" href="helpdesk.css">
+</head>
+<body>
+  <header class="top">
+    <a href="index.html">&larr; Northlight Studio</a>
+    <h1>Helpdesk</h1>
+    <p class="note">Demo with fake data. Tickets are stored only in this browser.</p>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="new-ticket">
+      <h2 id="new-ticket">New ticket</h2>
+      <form id="ticket-form">
+        <label>Requester
+          <input id="requester" name="requester" required maxlength="60" placeholder="e.g. Jana Novak">
+        </label>
+        <label>Issue
+          <textarea id="issue" name="issue" required maxlength="300" rows="3" placeholder="What is wrong?"></textarea>
+        </label>
+        <div class="row">
+          <label>Impact
+            <select id="impact" name="impact">
+              <option value="1">Low – one person</option>
+              <option value="2" selected>Medium – a team</option>
+              <option value="3">High – whole studio</option>
+            </select>
+          </label>
+          <label>Urgency
+            <select id="urgency" name="urgency">
+              <option value="1">Low – can wait</option>
+              <option value="2" selected>Medium – today</option>
+              <option value="3">High – blocking work</option>
+            </select>
+          </label>
+        </div>
+        <p class="preview" id="preview" aria-live="polite"></p>
+        <button type="submit">Create ticket</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="tickets">
+      <div class="list-head">
+        <h2 id="tickets">Tickets <span id="count" class="count"></span></h2>
+        <button type="button" id="reset" class="secondary">Reset demo data</button>
+      </div>
+      <p class="legend">Response targets: P1 1 h · P2 4 h · P3 24 h</p>
+      <ul id="ticket-list" class="tickets"></ul>
+      <p id="empty" class="empty" hidden>No tickets yet.</p>
+    </section>
+  </main>
+
+  <script src="helpdesk.js"></script>
+</body>
+</html>
