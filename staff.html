@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff sign-in – Northlight Studio</title>
+  <style>
+    :root { --bg:#f5f7fa; --card:#fff; --text:#1a1f2b; --muted:#5b6475; --line:#d9dee7; --accent:#2b59c3; --bad:#c62828; --ok:#2e7d32; --note:#fff8e1; --noteline:#e0b84a; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--text); background: var(--bg); line-height: 1.5; }
+    .wrap { max-width: 52rem; margin: 0 auto; padding: 1rem; }
+    a { color: var(--accent); }
+    h1 { margin: .5rem 0 .5rem; }
+    h2 { font-size: 1.25rem; margin: 1rem 0 .5rem; }
+    h3 { font-size: 1.05rem; margin: 1rem 0 .5rem; }
+    .learning { background: var(--note); border: 1px solid var(--noteline); border-radius: 8px; padding: .75rem 1rem; margin: 0 0 1rem; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+    label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: .75rem; }
+    input, select { display: block; width: 100%; margin-top: .25rem; padding: .5rem; font: inherit; font-weight: 400; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--text); }
+    button { font: inherit; padding: .5rem 1rem; border: 1px solid var(--accent); border-radius: 6px; background: var(--accent); color: #fff; cursor: pointer; }
+    button.secondary { background: transparent; color: var(--accent); }
+    button.danger { background: transparent; color: var(--bad); border-color: var(--bad); padding: .15rem .6rem; font-size: .85rem; }
+    button[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: #fff; }
+    button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .msg { color: var(--bad); min-height: 1.5em; margin: .5rem 0; }
+    .row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+    .bar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; margin-bottom: .5rem; }
+    table { border-collapse: collapse; width: 100%; font-size: .9rem; margin-bottom: .5rem; }
+    th, td { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+    th { color: var(--muted); font-weight: 600; }
+    .tablewrap { overflow-x: auto; }
+    .denied { border-left: 6px solid var(--bad); background: #fff4f4; padding: .5rem 1rem; border-radius: 4px; }
+    .created { border-left: 6px solid var(--ok); background: #f1f8f1; padding: .5rem 1rem; border-radius: 4px; margin: .75rem 0; overflow-wrap: anywhere; }
+    .joiner { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: .75rem; align-items: end; }
+    .joiner label { margin-bottom: 0; }
+    @media (max-width: 600px) { .joiner { grid-template-columns: 1fr; } }
+    .code { font-size: 1.75rem; font-weight: 700; letter-spacing: .1em; font-variant-numeric: tabular-nums; }
+    .muted { color: var(--muted); font-size: .9rem; }
+    summary { cursor: pointer; font-weight: 600; }
+    code { background: #eef1f6; padding: .05rem .3rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a href="index.html">&larr; Northlight Studio</a>
+    <h1>Staff sign-in</h1>
+
+    <div class="learning" role="note">
+      <strong>This is a learning model.</strong> All users, passwords and codes are fake. Everything runs in your browser and is stored in localStorage, so anyone using this browser can read or change it. Real systems check passwords, codes and access rules on a server. Do not use real passwords here.
+    </div>
+
+    <section id="signin-section" class="card" aria-labelledby="signin-title">
+      <h2 id="signin-title">Sign in</h2>
+
+      <form id="pw-form">
+        <label>Username
+          <input id="username" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+        </label>
+        <label>Password
+          <input id="password" type="password" autocomplete="off" required>
+        </label>
+        <button type="submit">Next: one-time code</button>
+      </form>
+
+      <form id="totp-form" hidden>
+        <p id="totp-who" class="muted"></p>
+        <label>One-time code (6 digits)
+          <input id="code" inputmode="numeric" autocomplete="off" maxlength="7" required>
+        </label>
+        <div class="row">
+          <button type="submit">Sign in</button>
+          <button type="button" id="totp-back" class="secondary">Back</button>
+        </div>
+      </form>
+
+      <p id="signin-msg" class="msg" role="alert"></p>
+    </section>
+
+    <section id="session-section" class="card" hidden aria-label="Signed-in area">
+      <div class="bar">
+        <strong id="welcome"></strong>
+        <button type="button" id="signout" class="secondary">Sign out</button>
+      </div>
+      <div class="row" role="group" aria-label="Sections">
+        <button type="button" id="tab-home" aria-pressed="true">Home</button>
+        <button type="button" id="tab-admin" aria-pressed="false">Admin (IT only)</button>
+      </div>
+      <div id="home-view" class="tablewrap"></div>
+      <div id="admin-view" class="tablewrap" hidden></div>
+    </section>
+
+    <details id="demo" class="card">
+      <summary>Demo helper (fake accounts and a stand-in for the phone app)</summary>
+      <p class="muted">Demo accounts. In real life the password would never be shown here.</p>
+      <div id="demo-accounts" class="tablewrap"></div>
+
+      <h3>Demo authenticator</h3>
+      <p class="muted">A real one-time code comes from an app on your phone. This panel plays that part so you can try the second step. It shows the code for the selected account, which changes every 30 seconds.</p>
+      <label>Account
+        <select id="demo-user"></select>
+      </label>
+      <p class="code" id="demo-code" aria-live="off"></p>
+      <p class="muted"><span id="demo-left"></span> · secret <code id="demo-secret"></code></p>
+
+      <button type="button" id="reset" class="secondary">Reset demo data</button>
+    </details>
+  </div>
+
+  <script src="staff.js"></script>
+</body>
+</html>

@@ -9,6 +9,8 @@ There are no frameworks, no dependencies and no build step. The site is plain st
 - `index.html` is the home page.
 - `helpdesk.html`, `helpdesk.js`, `helpdesk.css` are a demo helpdesk. Tickets have a priority P1 to P3 with a response target, a status and an Overdue label. They are saved in the browser's localStorage and the data is fake.
 - `troubleshoot.html` is a click-through decision tree for "no internet".
+- `staff.html`, `staff.js` are a **learning model** of staff sign-in: six fake users in Design, Sales and IT, a password hashed with the browser's Web Crypto API (PBKDF2-SHA-256), then a time-based one-time code (TOTP, RFC 6238). Only IT may open the admin section, where Joiner and Leaver buttons add and disable accounts. A leaver cannot sign in. Everything is stored in localStorage, so it is not real security. The page has a "Demo helper" with the fake passwords and a stand-in authenticator.
+- `tests/staff.test.js` tests the staff model (including the RFC 6238 test vectors) with Node.
 - `tools/` holds read-only Node.js scripts (see below).
 - `.github/workflows/deploy.yml` is the GitHub Actions workflow that deploys the site.
 
@@ -25,6 +27,7 @@ node tools/pc-health.js          # OS, free disk space, firewall, last Windows u
 node tools/net-doctor.js         # router -> 1.1.1.1 -> website name; names the first failing step
 node tools/net-doctor.js github.com   # use another website name
 node tools/test.js               # tests, using fake command output
+node tests/staff.test.js         # tests for staff.js
 ```
 
 Each check prints PASS or FAIL (SKIP when it cannot be read). The scripts exit with code 1 if anything fails.
