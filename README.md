@@ -2,16 +2,32 @@
 
 A plain HTML website for Northlight Studio, a 25-person design studio.
 
-There are no frameworks, no dependencies and no build step. The site is a single static page.
+There are no frameworks, no dependencies and no build step. The site is plain static files.
 
 ## Structure
 
-- `index.html` is the whole site (HTML with inline CSS).
+- `index.html` is the home page.
+- `helpdesk.html`, `helpdesk.js`, `helpdesk.css` are a demo helpdesk. Tickets have a priority P1 to P3 with a response target, a status and an Overdue label. They are saved in the browser's localStorage and the data is fake.
+- `troubleshoot.html` is a click-through decision tree for "no internet".
+- `tools/` holds read-only Node.js scripts (see below).
 - `.github/workflows/deploy.yml` is the GitHub Actions workflow that deploys the site.
 
 ## Local preview
 
 Open `index.html` in a browser. No server is needed.
+
+## Tools
+
+Node.js 18 or newer is needed. The scripts are read-only: they never change a setting. A guard in `tools/lib/run.js` refuses any command that could.
+
+```
+node tools/pc-health.js          # OS, free disk space, firewall, last Windows update
+node tools/net-doctor.js         # router -> 1.1.1.1 -> website name; names the first failing step
+node tools/net-doctor.js github.com   # use another website name
+node tools/test.js               # tests, using fake command output
+```
+
+Each check prints PASS or FAIL (SKIP when it cannot be read). The scripts exit with code 1 if anything fails.
 
 ## Deployment
 
