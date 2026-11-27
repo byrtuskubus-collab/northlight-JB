@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Staff sign-in – Northlight Studio</title>
   <style>
@@ -53,7 +54,7 @@
     <section id="signin-section" class="card" aria-labelledby="signin-title">
       <h2 id="signin-title">Sign in</h2>
 
-      <form id="pw-form">
+      <form id="pw-form" method="post">
         <label>Username
           <input id="username" autocomplete="off" autocapitalize="off" spellcheck="false" required>
         </label>
@@ -63,7 +64,7 @@
         <button type="submit">Next: one-time code</button>
       </form>
 
-      <form id="totp-form" hidden>
+      <form id="totp-form" method="post" hidden>
         <p id="totp-who" class="muted"></p>
         <label>One-time code (6 digits)
           <input id="code" inputmode="numeric" autocomplete="off" maxlength="7" required>

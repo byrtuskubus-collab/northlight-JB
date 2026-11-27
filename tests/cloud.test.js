@@ -261,9 +261,25 @@ test('workflow: the cloud check runs in its own job before the deploy job', () =
   const checkJob = workflow.slice(check, deploy);
   const deployJob = workflow.slice(deploy);
   assert.match(checkJob, /run: node tools\/check-cloud\.js/);
-  assert.match(deployJob, /\n    needs: check\n/);
+  assert.match(deployJob, /\n    needs: \[check, e2e\]\n/);
   assert.equal(/continue-on-error/.test(workflow), false, 'a failing check must stop the deploy');
   assert.equal(/check-cloud/.test(deployJob), false, 'the check is not repeated in the deploy job');
+});
+
+test('workflow: the Playwright tests run in their own job, and the deploy waits for them', () => {
+  const e2eAt = workflow.indexOf('\n  e2e:');
+  const deployAt = workflow.indexOf('\n  deploy:');
+  assert.ok(e2eAt > workflow.indexOf('\n  check:') && deployAt > e2eAt, 'job order: check, e2e, deploy');
+  const e2e = workflow.slice(e2eAt, deployAt);
+  assert.match(e2e, /run: npm ci/);
+  assert.match(e2e, /run: npx playwright install --with-deps chromium/);
+  assert.match(e2e, /run: npx playwright test/);
+  assert.ok(e2e.indexOf('npm ci') < e2e.indexOf('playwright install') && e2e.indexOf('playwright install') < e2e.indexOf('playwright test'), 'install before test');
+  assert.match(e2e, /fetch-depth: 0/, 'full history for the secret scan');
+  assert.equal(/SITE_URL/.test(e2e.replace(/#.*$/gm, '')), false, 'no SITE_URL set, so the local server is used');
+  assert.equal(/pages: write|id-token: write/.test(e2e), false, 'the test job has no deploy permissions');
+  assert.equal(/continue-on-error/.test(workflow), false);
+  assert.match(workflow.slice(deployAt), /needs: \[check, e2e\]/);
 });
 
 test('workflow: the deploy job stamps the build date before it uploads the site', () => {

@@ -14,7 +14,9 @@ There are no frameworks, no dependencies and no build step. The site is plain st
 - `northlight.cloud.json` describes planned Azure-style resources (a resource group, a web app and a storage account) with names and the tags `owner`, `env` and `cost-center`. It only describes them; nothing is created. `tools/check-cloud.js` checks it (see below).
 - `automation.js`, `rules.json`, `automation.html` are a small rules engine. When the website form is sent, the rules in `rules.json` run in order: create a lead in the CRM storage, create a ticket in the help desk storage, and if the message contains the whole word "urgent", set the ticket to P1 and add an alert to an outbox list. Every rule that runs writes a line to the log. `automation.html` shows the outbox, the log and the rules in plain words. **Nothing is really sent**: the outbox is just a list in localStorage. Rules are plain data (a fixed set of conditions and actions, nothing is evaluated as code; a rule can be switched off with `"enabled": false`). If `rules.json` cannot be fetched (for example when the page is opened as a file), a built-in copy is used and the pages say so. Known limit: "not urgent" still counts as urgent, because the rule only looks for the word.
 - `crm.html`, `crm.js` are a small CRM demo with fake data: leads, accounts, contacts, opportunities (stages Lead, Qualified, Quote, Won, Lost) and support cases with a priority and a due time (open cases past due get an Overdue label). **Convert** turns a lead into an account, a contact and a Qualified opportunity (an account with the same company name is reused). An opportunities-by-stage bar chart is drawn in plain SVG. Data is saved in localStorage; "Reset demo data" restores the seed (three leads, one case).
-- `troubleshoot.html` is a click-through decision tree for "no internet".
+- `troubleshoot.html`, `troubleshoot.js` are a click-through decision tree for "no internet".
+- Every page has a Content-Security-Policy meta tag (`default-src 'none'`, `script-src 'self'`, no inline scripts, nothing loaded from outside). That is why there is no inline JavaScript in the pages.
+- `package.json` exists only to install Playwright for the browser tests. The site itself has no dependencies and no build step.
 - `staff.html`, `staff.js` are a **learning model** of staff sign-in: six fake users in Design, Sales and IT, a password hashed with the browser's Web Crypto API (PBKDF2-SHA-256), then a time-based one-time code (TOTP, RFC 6238). Only IT may open the admin section, where Joiner and Leaver buttons add and disable accounts. A leaver cannot sign in. Everything is stored in localStorage, so it is not real security. The page has a "Demo helper" with the fake passwords and a stand-in authenticator.
 - `tests/staff.test.js` tests the staff model (including the RFC 6238 test vectors) with Node.
 - `tools/` holds read-only Node.js scripts (see below).
@@ -44,11 +46,36 @@ node tests/cloud.test.js         # tests for the cloud checker, the build-date s
 
 Each check prints PASS or FAIL (SKIP when it cannot be read). The scripts exit with code 1 if anything fails.
 
+## Browser tests (Playwright)
+
+Tests are in `tests/e2e/`. They check that:
+
+- text that looks like HTML or script, typed into the website form, the help desk form or the CRM form, is shown as plain text and never runs;
+- a Sales (or any non-IT) user cannot see the admin section of `staff.html`, while an IT user can;
+- empty forms show a clear message and create nothing;
+- every page has a Content-Security-Policy meta tag, loads under it without violations, and the policy blocks an injected inline script;
+- the repository contains no password or key (files, new files and every line ever added in the history are scanned; findings are redacted). The only allowed values are the fake demo credentials in `staff.js`, matched by hash in `tests/e2e/helpers/secret-scan.js`, so any other value fails the test.
+
+```
+npm ci                              # once: installs Playwright
+npx playwright install chromium     # once: downloads the test browser
+npx playwright test                 # runs everything on a desktop and a phone-sized browser
+```
+
+The site address comes from the `SITE_URL` environment variable. If it is not set, the tests start a local static server (`tests/static-server.js`) on http://127.0.0.1:4173.
+
+```
+SITE_URL=https://byrtuskubus-collab.github.io/northlight-JB/ npx playwright test      # macOS / Linux
+$env:SITE_URL = 'https://byrtuskubus-collab.github.io/northlight-JB/'; npx playwright test   # PowerShell
+```
+
+Set `PW_CHANNEL=msedge` (or `chrome`) to use an installed browser instead of downloading Chromium. `npm run test:unit` runs the Node tests described below.
+
 ## Deployment
 
 Every push to `main` deploys the repository contents to GitHub Pages through the workflow in `.github/workflows/deploy.yml`. You can also run it manually from the Actions tab.
 
-The workflow has two jobs. `check` runs `node tools/check-cloud.js`; if it fails (a bad resource name or a missing tag in `northlight.cloud.json`) the `deploy` job does not start. `deploy` stamps the build date into `health.json` and publishes the site.
+The workflow has three jobs. `check` runs `node tools/check-cloud.js`; if it fails (a bad resource name or a missing tag in `northlight.cloud.json`) the `deploy` job does not start. `e2e` runs the Playwright tests against a local copy of the site; if a test fails, `deploy` does not start either (the report is kept as a build artifact). `deploy` stamps the build date into `health.json` and publishes the site.
 
 Naming and tag rules checked in `northlight.cloud.json`:
 

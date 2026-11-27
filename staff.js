@@ -535,11 +535,13 @@
       $('signin-msg').textContent = 'This browser cannot use the Web Crypto API here (it needs https or a local file). The page cannot run.';
       return;
     }
-    state = await loadState(root.localStorage, Date.now());
-    renderDemoTable();
+    // Handlers are attached at once and wait for the data. On a first visit seeding the accounts takes a moment,
+    // and a click before the handler exists would be a plain browser form submit (password in the address bar).
+    var ready = loadState(root.localStorage, Date.now()).then(function (s) { state = s; });
 
     $('pw-form').addEventListener('submit', async function (e) {
       e.preventDefault();
+      await ready;
       var r = await checkPassword(state, $('username').value, $('password').value, Date.now());
       persist();
       $('password').value = '';
@@ -559,6 +561,7 @@
 
     $('totp-form').addEventListener('submit', async function (e) {
       e.preventDefault();
+      await ready;
       var r = await checkTotp(state, ui.pendingId, $('code').value, Date.now());
       persist();
       $('code').value = '';
@@ -585,12 +588,15 @@
     });
     $('demo-user').addEventListener('change', updateAuthenticator);
     $('reset').addEventListener('click', async function () {
+      await ready;
       if (!root.confirm('Replace all accounts and the audit log with the original demo data?')) return;
       try { root.localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
       state = await loadState(root.localStorage, Date.now());
       signOut('Demo data was reset.');
     });
 
+    await ready;
+    renderDemoTable();
     render();
     setInterval(updateAuthenticator, 1000);
   }

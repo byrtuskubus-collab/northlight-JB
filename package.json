@@ -1,0 +1,13 @@
+{
+  "name": "northlight-site",
+  "private": true,
+  "description": "Northlight Studio demo site. The site itself has no build step and no dependencies; npm is only used for the Playwright tests.",
+  "scripts": {
+    "serve": "node tests/static-server.js",
+    "test:e2e": "playwright test",
+    "test:unit": "node tests/automation.test.js && node tests/contact.test.js && node tests/cloud.test.js && node tests/crm.test.js && node tests/export.test.js && node tests/staff.test.js && node tools/test.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
+  }
+}
