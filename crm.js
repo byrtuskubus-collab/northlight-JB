@@ -316,7 +316,6 @@
   // ---------------------------------------------------------------- user interface
 
   var SVG_NS = 'http://www.w3.org/2000/svg';
-  var STAGE_COLORS = { Lead: '#5b6f99', Qualified: '#2b59c3', Quote: '#b45f00', Won: '#1e6b2a', Lost: '#b3261e' };
   var TABS = ['leads', 'accounts', 'contacts', 'opportunities', 'cases'];
 
   var state = null;
@@ -389,7 +388,7 @@
 
   function renderChart() {
     var summary = stageSummary(state);
-    var g = chartGeometry(summary, { width: 480, height: 260 });
+    var g = chartGeometry(summary, { width: 400, height: 260 });
     var total = summary.reduce(function (s, x) { return s + x.count; }, 0);
 
     var chart = $('chart');
@@ -399,16 +398,16 @@
     chart.appendChild(svg('desc', { id: 'chart-desc' }, total + ' opportunities: ' + summary.map(function (s) { return s.stage + ' ' + s.count; }).join(', ') + '.'));
 
     g.ticks.forEach(function (t) {
-      chart.appendChild(svg('line', { x1: g.plot.x, x2: g.plot.x + g.plot.w, y1: t.y, y2: t.y, stroke: t.value === 0 ? '#5b6475' : '#d9dee7', 'stroke-width': t.value === 0 ? 2 : 1 }));
-      chart.appendChild(svg('text', { x: g.plot.x - 8, y: t.y + 5, 'text-anchor': 'end', 'font-size': 14, fill: '#4a5365' }, String(t.value)));
+      chart.appendChild(svg('line', { x1: g.plot.x, x2: g.plot.x + g.plot.w, y1: t.y, y2: t.y, class: t.value === 0 ? 'chart-base' : 'chart-grid' }));
+      chart.appendChild(svg('text', { x: g.plot.x - 8, y: t.y + 5, 'text-anchor': 'end', class: 'chart-tick' }, String(t.value)));
     });
 
     g.bars.forEach(function (b) {
-      var bar = svg('rect', { x: b.x, y: b.y, width: b.width, height: b.height, fill: STAGE_COLORS[b.stage], rx: 3, 'data-stage': b.stage, 'data-count': b.count });
+      var bar = svg('rect', { x: b.x, y: b.y, width: b.width, height: b.height, rx: 3, class: 'chart-bar', 'data-stage': b.stage, 'data-count': b.count });
       bar.appendChild(svg('title', {}, b.stage + ': ' + b.count + (b.count === 1 ? ' opportunity, ' : ' opportunities, ') + money(b.amount)));
       chart.appendChild(bar);
-      chart.appendChild(svg('text', { x: b.labelX, y: b.y - 6, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#1a1f2b' }, String(b.count)));
-      chart.appendChild(svg('text', { x: b.labelX, y: g.plot.y + g.plot.h + 22, 'text-anchor': 'middle', 'font-size': 14, fill: '#1a1f2b' }, b.stage));
+      chart.appendChild(svg('text', { x: b.labelX, y: b.y - 6, 'text-anchor': 'middle', class: 'chart-count' }, String(b.count)));
+      chart.appendChild(svg('text', { x: b.labelX, y: g.plot.y + g.plot.h + 22, 'text-anchor': 'middle', class: 'chart-stage' }, b.stage));
     });
 
     // Text version of the same numbers (for screen readers and for exact values).

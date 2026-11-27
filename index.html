@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Northlight Studio | Brand, Digital and Print Design</title>
   <meta name="description" content="Northlight Studio is a 25-person design studio. We make brand, digital and print design. Read our FAQ or send us a message.">
@@ -54,96 +54,14 @@
     ]
   }
   </script>
-
-  <style>
-    :root {
-      --bg: #f5f7fa;
-      --card: #ffffff;
-      --text: #1a1f2b;
-      --muted: #4a5365;
-      --line: #d9dee7;
-      --brand: #1f3a7a;
-      --accent: #ffd36b;
-      --link: #2b59c3;
-      --bad: #b3261e;
-      --ok: #1e6b2a;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
-    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
-    img { max-width: 100%; height: auto; display: block; }
-    a { color: var(--link); }
-    [hidden] { display: none !important; }
-    .wrap { max-width: 60rem; margin: 0 auto; padding: 0 1rem; }
-    .skip { position: absolute; left: -999px; top: 0; background: var(--accent); color: var(--text); padding: .5rem 1rem; z-index: 10; }
-    .skip:focus { left: 0; }
-
-    /* header */
-    .site-header { background: var(--brand); color: #fff; }
-    .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1.5rem; padding-top: .5rem; padding-bottom: .5rem; }
-    .brand { display: flex; align-items: center; gap: .6rem; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.15rem; min-height: 44px; }
-    .brand img { width: 36px; height: 36px; }
-    .site-header nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 .25rem; }
-    .site-header nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .6rem; color: #fff; text-decoration: none; border-radius: 6px; }
-    .site-header nav a:hover { background: rgba(255, 255, 255, .15); text-decoration: underline; }
-    .sep { align-self: center; width: 1px; height: 1.5rem; background: rgba(255, 255, 255, .4); margin: 0 .25rem; }
-    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
-      outline: 3px solid var(--accent); outline-offset: 2px;
-    }
-    main a:focus-visible, main button:focus-visible, main input:focus-visible, main select:focus-visible, main textarea:focus-visible, main summary:focus-visible, main [tabindex]:focus-visible { outline-color: var(--link); }
-
-    /* hero */
-    .hero { padding: 2.5rem 0 1.5rem; }
-    h1 { font-size: clamp(1.9rem, 6vw, 3rem); line-height: 1.15; margin: 0 0 1rem; }
-    .lead { font-size: 1.15rem; max-width: 40rem; margin: 0 0 1.5rem; color: var(--muted); }
-    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .5rem 1.25rem; font: inherit; font-weight: 600; border: 2px solid var(--brand); border-radius: 8px; background: var(--brand); color: #fff; cursor: pointer; text-decoration: none; }
-    .button:hover { background: #162b5c; }
-
-    section { padding: 1.5rem 0; }
-    h2 { font-size: 1.6rem; margin: 0 0 1rem; }
-    h3 { font-size: 1.2rem; margin: .75rem 0 .5rem; }
-
-    /* services */
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 0; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-    .card .body { padding: 0 1rem 1rem; }
-    .card p { margin: 0; color: var(--muted); }
-
-    /* faq */
-    details { background: var(--card); border: 1px solid var(--line); border-radius: 8px; margin-bottom: .6rem; }
-    summary { cursor: pointer; font-weight: 600; padding: .75rem 1rem; min-height: 44px; }
-    details p { margin: 0; padding: 0 1rem 1rem; color: var(--muted); }
-
-    /* contact form */
-    .form-card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; }
-    .grid { display: grid; gap: 0 1rem; grid-template-columns: 1fr; }
-    @media (min-width: 40rem) { .grid { grid-template-columns: 1fr 1fr; } .grid .full { grid-column: 1 / -1; } }
-    .field { margin-bottom: 1rem; }
-    label { display: block; font-weight: 600; margin-bottom: .25rem; }
-    input, select, textarea { display: block; width: 100%; min-height: 44px; padding: .55rem .65rem; font: inherit; font-size: 1rem; color: var(--text); background: #fff; border: 2px solid #8b94a7; border-radius: 6px; }
-    textarea { min-height: 8rem; resize: vertical; }
-    [aria-invalid="true"] { border-color: var(--bad); }
-    .error { color: var(--bad); font-weight: 600; margin: .3rem 0 0; font-size: .95rem; }
-    .hint, .small { color: var(--muted); font-size: .9rem; margin: .25rem 0 0; }
-    #error-summary { border: 2px solid var(--bad); background: #fff4f3; border-radius: 8px; padding: .75rem 1rem; margin-bottom: 1rem; }
-    #error-summary p { margin: 0 0 .25rem; font-weight: 700; color: var(--bad); }
-    #error-summary ul { margin: 0; padding-left: 1.25rem; }
-    #form-status { border: 2px solid var(--ok); background: #f1f8f1; border-radius: 8px; padding: .75rem 1rem; margin-bottom: 1rem; }
-    #form-status p { margin: 0; }
-
-    footer { margin-top: 1.5rem; padding: 1.5rem 0 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
-    footer ul { list-style: none; margin: 0 0 .75rem; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
-    footer a { display: inline-flex; align-items: center; min-height: 44px; }
-    footer .export { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: .75rem 0 .25rem; }
-    footer .small { margin: .25rem 0; }
-  </style>
+  <link rel="stylesheet" href="northlight.css">
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="index.html">
+      <a class="brand" href="index.html" aria-current="page">
         <img src="images/logo.svg" width="36" height="36" alt="Northlight logo: a sun rising over a blue square">
         <span>Northlight Studio</span>
       </a>
@@ -166,7 +84,7 @@
   <main id="main" tabindex="-1">
     <div class="wrap">
       <section class="hero" aria-labelledby="page-title">
-        <h1 id="page-title">Northlight Studio: design that is clear and considered</h1>
+        <h1 id="page-title">Northlight Studio: design that is <span class="glow">clear and considered</span></h1>
         <p class="lead">We are a design studio of 25 people. We work with clients on brand, digital and print projects, and we aim to make each one clear and considered.</p>
         <a class="button" href="#contact">Start a project</a>
       </section>
@@ -221,7 +139,7 @@
       <section id="contact" aria-labelledby="contact-title">
         <h2 id="contact-title">Contact us</h2>
         <div class="form-card">
-          <p class="small" style="margin-top:0">This is a demo with fake data. Sending the form runs the automation rules: they add a lead to the CRM and a ticket to the help desk, and a message with the word "urgent" is set to P1 and queues an alert. Everything stays in this browser and nothing is sent anywhere. All fields except company are required.</p>
+          <p class="small">This is a demo with fake data. Sending the form runs the automation rules: they add a lead to the CRM and a ticket to the help desk, and a message with the word "urgent" is set to P1 and queues an alert. Everything stays in this browser and nothing is sent anywhere. All fields except company are required.</p>
 
           <div id="form-status" role="status" tabindex="-1" hidden></div>
 

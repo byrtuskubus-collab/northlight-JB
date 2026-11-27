@@ -191,7 +191,8 @@ test('no outside scripts, styles, fonts or images', () => {
     if (/^https?:\/\//i.test(u)) assert.ok(/rel="canonical"/.test(html) && /github\.io\/northlight-JB/.test(u), 'outside reference: ' + u);
   });
   assert.equal(/<script[^>]+src="https?:/i.test(html), false);
-  assert.equal(/<link[^>]+rel="stylesheet"/i.test(html), false);
+  // the one stylesheet is the site's own file
+  (html.match(/<link[^>]+rel="stylesheet"[^>]*>/gi) || []).forEach((tag) => assert.equal(/href="https?:/i.test(tag), false, tag));
 });
 
 test('header links to the other pages and every local link or anchor resolves', () => {

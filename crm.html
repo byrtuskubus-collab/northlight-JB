@@ -2,86 +2,45 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CRM – Northlight Studio</title>
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
-  <style>
-    :root { --bg:#f5f7fa; --card:#fff; --text:#1a1f2b; --muted:#4a5365; --line:#d9dee7; --brand:#1f3a7a; --link:#2b59c3; --bad:#b3261e; --ok:#1e6b2a; --warn:#b45f00; }
-    * { box-sizing: border-box; }
-    [hidden] { display: none !important; }
-    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.5; }
-    .wrap { max-width: 60rem; margin: 0 auto; padding: 1rem; }
-    a { color: var(--link); }
-    h1 { margin: .5rem 0 .25rem; }
-    h2 { font-size: 1.3rem; margin: 0 0 .75rem; }
-    h3 { font-size: 1.05rem; margin: 1rem 0 .5rem; }
-    .note { color: var(--muted); font-size: .95rem; margin: 0 0 1rem; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; margin-bottom: 1rem; }
-
-    /* chart */
-    figure { margin: 0; }
-    #chart { display: block; width: 100%; max-width: 36rem; height: auto; margin: 0 auto; }
-    #chart-table { margin-top: .5rem; }
-    details.data > summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
-
-    /* tabs */
-    .tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
-    .tabs button { font: inherit; min-height: 44px; padding: .4rem .9rem; border: 2px solid var(--brand); border-radius: 8px; background: #fff; color: var(--brand); cursor: pointer; font-weight: 600; }
-    .tabs button[aria-pressed="true"] { background: var(--brand); color: #fff; }
-    .count { display: inline-block; min-width: 1.4rem; margin-left: .35rem; padding: 0 .35rem; border-radius: 999px; background: rgba(127,127,127,.25); font-size: .85rem; text-align: center; }
-
-    /* forms */
-    label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: .75rem; }
-    input, select { display: block; width: 100%; min-height: 44px; margin-top: .25rem; padding: .5rem .6rem; font: inherit; font-size: 1rem; font-weight: 400; color: var(--text); background: #fff; border: 2px solid #8b94a7; border-radius: 6px; }
-    .grid { display: grid; gap: 0 1rem; grid-template-columns: 1fr; }
-    @media (min-width: 40rem) { .grid { grid-template-columns: 1fr 1fr; } }
-    button { font: inherit; }
-    .btn { min-height: 44px; padding: .5rem 1.1rem; border: 2px solid var(--brand); border-radius: 8px; background: var(--brand); color: #fff; font-weight: 600; cursor: pointer; }
-    .btn.secondary { background: #fff; color: var(--brand); }
-    .small-btn { min-height: 44px; padding: .3rem .8rem; border: 2px solid var(--link); border-radius: 6px; background: #fff; color: var(--link); font-weight: 600; cursor: pointer; }
-    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
-    .errors { margin: 0 0 .75rem; padding: .5rem .75rem .5rem 1.75rem; border: 2px solid var(--bad); border-radius: 8px; background: #fff4f3; color: var(--bad); font-weight: 600; }
-    .result { border: 2px solid var(--ok); background: #f1f8f1; border-radius: 8px; padding: .6rem .9rem; margin-bottom: 1rem; }
-    .panel { border: 2px solid var(--link); border-radius: 10px; padding: 1rem; margin-bottom: 1rem; background: #f6f9ff; }
-    details.add { margin-top: 1rem; }
-    details.add > summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
-
-    /* tables */
-    .tablewrap { overflow-x: auto; }
-    table { border-collapse: collapse; width: 100%; font-size: .95rem; }
-    th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: middle; overflow-wrap: anywhere; }
-    th { color: var(--muted); font-weight: 600; }
-    td select { min-height: 44px; margin-top: 0; width: auto; }
-    .empty { color: var(--muted); margin: .25rem 0 0; }
-    .badge { display: inline-block; padding: .05rem .55rem; border-radius: 999px; font-size: .8rem; font-weight: 700; color: #fff; }
-    .badge.overdue { background: #fff; color: var(--bad); border: 1px solid var(--bad); }
-    .badge.prio-high { background: var(--bad); }
-    .badge.prio-medium { background: var(--warn); }
-    .badge.prio-low { background: var(--ok); }
-
-    /* phones: each row becomes a small card */
-    @media (max-width: 40rem) {
-      table, tbody, tr, td { display: block; width: 100%; }
-      thead { position: absolute; left: -9999px; }
-      tr { border: 1px solid var(--line); border-radius: 8px; padding: .4rem .6rem; margin-bottom: .6rem; background: #fff; }
-      td { border: 0; padding: .2rem 0; }
-      td::before { content: attr(data-label) ": "; font-weight: 600; color: var(--muted); }
-      td[data-label=""]::before { content: ""; }
-      td select { width: 100%; }
-    }
-  </style>
+  <link rel="stylesheet" href="northlight.css">
 </head>
 <body>
-  <div class="wrap">
-    <a href="index.html">&larr; Northlight Studio</a>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" width="36" height="36" alt="Northlight logo: a sun rising over a blue square">
+        <span>Northlight Studio</span>
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li class="sep" aria-hidden="true"></li>
+          <li><a href="helpdesk.html">Helpdesk</a></li>
+          <li><a href="crm.html" aria-current="page">CRM</a></li>
+          <li><a href="automation.html">Automation</a></li>
+          <li><a href="troubleshoot.html">Troubleshooting</a></li>
+          <li><a href="staff.html">Staff sign-in</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="main" tabindex="-1">
     <h1>CRM</h1>
     <p class="note">Demo with fake data. Records are stored only in this browser (localStorage).</p>
 
     <section class="card" aria-labelledby="chart-heading">
       <h2 id="chart-heading">Opportunities by stage</h2>
       <figure>
-        <svg id="chart" role="img" aria-labelledby="chart-title chart-desc" viewBox="0 0 480 260"></svg>
+        <svg id="chart" role="img" aria-labelledby="chart-title chart-desc" viewBox="0 0 400 260"></svg>
       </figure>
       <details class="data">
         <summary>Show the numbers as a table</summary>
@@ -215,7 +174,13 @@
     </section>
 
     <p><button type="button" id="reset" class="btn secondary">Reset demo data</button></p>
-  </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Northlight Studio is a fictional studio. All names, texts and data on this site are fake.</p>
+    </div>
+  </footer>
 
   <script src="crm.js"></script>
 </body>

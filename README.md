@@ -7,7 +7,9 @@ There are no frameworks, no dependencies and no build step. The site is plain st
 ## Structure
 
 - `index.html` is the home page: header with links to the other pages, three services, a four-question FAQ (with matching FAQPage JSON-LD) and a contact form. `contact.js` validates the form (name, email, optional company, topic, reply speed, message) and runs the automation rules when it is sent (demo only, nothing is sent anywhere). `images/` holds the SVG logo and service pictures. No outside scripts, fonts or images.
-- `helpdesk.html`, `helpdesk.js`, `helpdesk.css` are a demo helpdesk. Tickets have a priority P1 to P3 with a response target, a status and an Overdue label. They are saved in the browser's localStorage and the data is fake.
+- `ui-prompt.md` is the design brief for the look of the site: it answers the eight questions of a strong UI prompt (who and what, mood words, colours, fonts, layout, pieces, motion, rules). The theme is called **Aurora**.
+- `northlight.css` is the one stylesheet of every page, built from that brief: a night-sky background with a slowly drifting aurora glow, glass-like cards, pill buttons, a shared top bar on every page, and tables that become cards on phones. It uses system fonts only, no outside resources and no inline styles, and it switches all animation off for visitors who prefer reduced motion. Colours are tokens at the top of the file; a test checks their contrast.
+- `helpdesk.html`, `helpdesk.js` are a demo helpdesk. Tickets have a priority P1 to P3 with a response target, a status and an Overdue label. They are saved in the browser's localStorage and the data is fake.
 - `health.json` holds the site's name, version and build date. The deploy workflow stamps today's date into the published copy (nothing is committed); bump `version` by hand for a release. The home page footer shows it.
 - `config.js` holds the settings (app id, health file, export settings). No secrets belong there.
 - `export.js` powers the **Export all data** button in the home page footer: it downloads every localStorage record of the site as one JSON file (`export` metadata plus `data`, each value as `json` or `text`). The file includes the fake staff accounts' password hashes and one-time-code secrets, so treat it like a password file. Nothing is uploaded.
@@ -15,7 +17,7 @@ There are no frameworks, no dependencies and no build step. The site is plain st
 - `automation.js`, `rules.json`, `automation.html` are a small rules engine. When the website form is sent, the rules in `rules.json` run in order: create a lead in the CRM storage, create a ticket in the help desk storage, and if the message contains the whole word "urgent", set the ticket to P1 and add an alert to an outbox list. Every rule that runs writes a line to the log. `automation.html` shows the outbox, the log and the rules in plain words. **Nothing is really sent**: the outbox is just a list in localStorage. Rules are plain data (a fixed set of conditions and actions, nothing is evaluated as code; a rule can be switched off with `"enabled": false`). If `rules.json` cannot be fetched (for example when the page is opened as a file), a built-in copy is used and the pages say so. Known limit: "not urgent" still counts as urgent, because the rule only looks for the word.
 - `crm.html`, `crm.js` are a small CRM demo with fake data: leads, accounts, contacts, opportunities (stages Lead, Qualified, Quote, Won, Lost) and support cases with a priority and a due time (open cases past due get an Overdue label). **Convert** turns a lead into an account, a contact and a Qualified opportunity (an account with the same company name is reused). An opportunities-by-stage bar chart is drawn in plain SVG. Data is saved in localStorage; "Reset demo data" restores the seed (three leads, one case).
 - `troubleshoot.html`, `troubleshoot.js` are a click-through decision tree for "no internet".
-- Every page has a Content-Security-Policy meta tag (`default-src 'none'`, `script-src 'self'`, no inline scripts, nothing loaded from outside). That is why there is no inline JavaScript in the pages.
+- Every page has a Content-Security-Policy meta tag (`default-src 'none'`, `script-src 'self'`, `style-src 'self'`, nothing loaded from outside). That is why there is no inline JavaScript or CSS in the pages.
 - `package.json` exists only to install Playwright for the browser tests. The site itself has no dependencies and no build step.
 - `staff.html`, `staff.js` are a **learning model** of staff sign-in: six fake users in Design, Sales and IT, a password hashed with the browser's Web Crypto API (PBKDF2-SHA-256), then a time-based one-time code (TOTP, RFC 6238). Only IT may open the admin section, where Joiner and Leaver buttons add and disable accounts. A leaver cannot sign in. Everything is stored in localStorage, so it is not real security. The page has a "Demo helper" with the fake passwords and a stand-in authenticator.
 - `tests/staff.test.js` tests the staff model (including the RFC 6238 test vectors) with Node.
@@ -41,6 +43,7 @@ node tests/contact.test.js       # tests for the contact form and the SEO checks
 node tests/crm.test.js           # tests for the CRM model, chart geometry and page wiring
 node tests/automation.test.js    # tests for the rules engine and rules.json
 node tests/export.test.js        # tests for export.js, config.js and the footer
+node tests/theme.test.js         # tests for the Aurora theme: contrast of the colours, no outside resources, the shared top bar, ui-prompt.md
 node tests/cloud.test.js         # tests for the cloud checker, the build-date stamp and the workflow
 ```
 
@@ -54,6 +57,7 @@ Tests are in `tests/e2e/`. They check that:
 - a Sales (or any non-IT) user cannot see the admin section of `staff.html`, while an IT user can;
 - empty forms show a clear message and create nothing;
 - every page has a Content-Security-Policy meta tag, loads under it without violations, and the policy blocks an injected inline script;
+- the Aurora theme keeps its rules on every page: no sideways scrolling on a phone, no requests to other websites, tap targets at least 44px high, a visible keyboard focus ring, and no animation for visitors who prefer reduced motion (`tests/e2e/layout.spec.js`);
 - the repository contains no password or key (files, new files and every line ever added in the history are scanned; findings are redacted). The only allowed values are the fake demo credentials in `staff.js`, matched by hash in `tests/e2e/helpers/secret-scan.js`, so any other value fails the test.
 
 ```

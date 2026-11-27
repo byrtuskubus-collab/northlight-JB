@@ -341,8 +341,9 @@
     var tb = el('tbody');
     rows.forEach(function (r) {
       var tr = el('tr');
-      r.forEach(function (cell) {
+      r.forEach(function (cell, i) {
         var td = el('td');
+        td.setAttribute('data-label', headers[i]);
         if (cell instanceof Node) td.appendChild(cell); else td.textContent = cell;
         tr.appendChild(td);
       });

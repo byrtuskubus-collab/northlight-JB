@@ -2,38 +2,37 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>No internet â€“ Troubleshooting â€“ Northlight Studio</title>
-  <style>
-    :root { --bg:#f5f7fa; --card:#fff; --text:#1a1f2b; --muted:#5b6475; --line:#d9dee7; --accent:#2b59c3; --ok:#2e7d32; --warn:#c62828; }
-    * { box-sizing: border-box; }
-    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--text); background:var(--bg); line-height:1.5; }
-    .wrap { max-width: 40rem; margin: 0 auto; padding: 1rem; }
-    a { color: var(--accent); }
-    h1 { margin: .5rem 0 .25rem; }
-    .note { color: var(--muted); font-size: .9rem; margin: 0 0 1rem; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1.25rem; }
-    .step { color: var(--muted); font-size: .85rem; margin: 0 0 .5rem; }
-    .question { font-size: 1.25rem; font-weight: 600; margin: 0 0 .5rem; }
-    .help { color: var(--muted); margin: 0 0 1rem; }
-    .choices { display: flex; flex-wrap: wrap; gap: .75rem; }
-    button { font: inherit; padding: .6rem 1.25rem; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
-    button.secondary { background: transparent; color: var(--accent); }
-    button:disabled { opacity: .4; cursor: default; }
-    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .result.good { border-left: 6px solid var(--ok); }
-    .result.action { border-left: 6px solid var(--warn); }
-    .result h2 { margin: 0 0 .5rem; font-size: 1.25rem; }
-    .result ul { margin: .5rem 0 1rem; padding-left: 1.25rem; }
-    .nav { display: flex; gap: .75rem; margin-top: 1rem; }
-    .trail { color: var(--muted); font-size: .85rem; margin-top: 1rem; }
-    code { background: #eef1f6; padding: .05rem .3rem; border-radius: 4px; }
-  </style>
+  <link rel="stylesheet" href="northlight.css">
 </head>
 <body>
-  <div class="wrap">
-    <a href="index.html">&larr; Northlight Studio</a>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" width="36" height="36" alt="Northlight logo: a sun rising over a blue square">
+        <span>Northlight Studio</span>
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li class="sep" aria-hidden="true"></li>
+          <li><a href="helpdesk.html">Helpdesk</a></li>
+          <li><a href="crm.html">CRM</a></li>
+          <li><a href="automation.html">Automation</a></li>
+          <li><a href="troubleshoot.html" aria-current="page">Troubleshooting</a></li>
+          <li><a href="staff.html">Staff sign-in</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="main" tabindex="-1">
     <h1>No internet</h1>
     <p class="note">Answer each question to find the likely cause. This guide only suggests steps; it changes nothing by itself.</p>
 
@@ -45,7 +44,13 @@
     </div>
     <p class="trail" id="trail"></p>
     <p class="note">Tip: on a Windows PC you can run <code>node tools/net-doctor.js</code> to test the router, 1.1.1.1 and a website name and see the first failing step.</p>
-  </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Northlight Studio is a fictional studio. All names, texts and data on this site are fake.</p>
+    </div>
+  </footer>
 
   <script src="troubleshoot.js"></script>
 </body>

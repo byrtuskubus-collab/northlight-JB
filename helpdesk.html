@@ -2,19 +2,41 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Helpdesk – Northlight Studio</title>
-  <link rel="stylesheet" href="helpdesk.css">
+
+  <link rel="stylesheet" href="northlight.css">
 </head>
 <body>
-  <header class="top">
-    <a href="index.html">&larr; Northlight Studio</a>
-    <h1>Helpdesk</h1>
-    <p class="note">Demo with fake data. Tickets are stored only in this browser.</p>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" width="36" height="36" alt="Northlight logo: a sun rising over a blue square">
+        <span>Northlight Studio</span>
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li class="sep" aria-hidden="true"></li>
+          <li><a href="helpdesk.html" aria-current="page">Helpdesk</a></li>
+          <li><a href="crm.html">CRM</a></li>
+          <li><a href="automation.html">Automation</a></li>
+          <li><a href="troubleshoot.html">Troubleshooting</a></li>
+          <li><a href="staff.html">Staff sign-in</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
+  <main class="wrap" id="main" tabindex="-1">
+    <h1>Helpdesk</h1>
+    <p class="note">Demo with fake data. Tickets are stored only in this browser.</p>
+
     <section class="card" aria-labelledby="new-ticket">
       <h2 id="new-ticket">New ticket</h2>
       <form id="ticket-form">
@@ -24,7 +46,7 @@
         <label>Issue
           <textarea id="issue" name="issue" required maxlength="300" rows="3" placeholder="What is wrong?"></textarea>
         </label>
-        <div class="row">
+        <div class="grid">
           <label>Impact
             <select id="impact" name="impact">
               <option value="1">Low – one person</option>
@@ -55,6 +77,12 @@
       <p id="empty" class="empty" hidden>No tickets yet.</p>
     </section>
   </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Northlight Studio is a fictional studio. All names, texts and data on this site are fake.</p>
+    </div>
+  </footer>
 
   <script src="helpdesk.js"></script>
 </body>

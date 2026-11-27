@@ -48,6 +48,7 @@ for (const file of PAGES) {
       expect(d.get('default-src'), 'default-src').toEqual(["'none'"]);
       expect(d.get('script-src'), 'script-src').toEqual(["'self'"]);
       expect(d.get('base-uri'), 'base-uri').toEqual(["'none'"]);
+      expect(d.get('style-src'), 'style-src: styles only from the site, nothing inline').toEqual(["'self'"]);
       expect(d.get('form-action'), 'form-action').toEqual(["'self'"]);
       expect(policy, 'no wildcard sources').not.toMatch(/\*/);
       expect(policy, 'no web addresses').not.toMatch(/https?:/i);
