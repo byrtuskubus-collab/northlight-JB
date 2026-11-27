@@ -196,7 +196,7 @@ test('no outside scripts, styles, fonts or images', () => {
 
 test('header links to the other pages and every local link or anchor resolves', () => {
   const header = /<header[\s\S]*?<\/header>/.exec(html)[0];
-  ['helpdesk.html', 'troubleshoot.html', 'staff.html'].forEach((p) => assert.ok(header.includes('href="' + p + '"'), p));
+  ['helpdesk.html', 'automation.html', 'troubleshoot.html', 'staff.html'].forEach((p) => assert.ok(header.includes('href="' + p + '"'), p));
   const ids = new Set();
   html.replace(/\bid="([^"]+)"/g, (_, i) => { ids.add(i); return ''; });
   html.replace(/\bhref="([^"]+)"/g, (_, u) => {
@@ -212,7 +212,7 @@ test('three services and four FAQ entries are present', () => {
 });
 
 test('every form field has a label and an error slot', () => {
-  ['name', 'email', 'topic', 'urgency', 'message'].forEach((f) => {
+  ['name', 'email', 'company', 'topic', 'urgency', 'message'].forEach((f) => {
     assert.ok(html.includes('<label for="' + f + '">'), 'label for ' + f);
     assert.ok(html.includes('id="err-' + f + '"'), 'error slot for ' + f);
   });

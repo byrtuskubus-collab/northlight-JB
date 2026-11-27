@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "description": "Automation rules for the Northlight demo. Rules run in order. Nothing is really sent.",
+  "rules": [
+    {
+      "id": "R1",
+      "name": "Website enquiry creates a CRM lead",
+      "enabled": true,
+      "trigger": "contact_form_sent",
+      "conditions": [],
+      "actions": [
+        { "type": "create_lead", "source": "Website" }
+      ]
+    },
+    {
+      "id": "R2",
+      "name": "Website enquiry creates a help desk ticket",
+      "enabled": true,
+      "trigger": "contact_form_sent",
+      "conditions": [],
+      "actions": [
+        { "type": "create_ticket" }
+      ]
+    },
+    {
+      "id": "R3",
+      "name": "Urgent message sets the ticket to P1",
+      "enabled": true,
+      "trigger": "contact_form_sent",
+      "conditions": [
+        { "field": "message", "op": "contains_word", "value": "urgent" }
+      ],
+      "actions": [
+        { "type": "set_ticket_priority", "priority": "P1" }
+      ]
+    },
+    {
+      "id": "R4",
+      "name": "Urgent message queues an alert",
+      "enabled": true,
+      "trigger": "contact_form_sent",
+      "conditions": [
+        { "field": "message", "op": "contains_word", "value": "urgent" }
+      ],
+      "actions": [
+        {
+          "type": "add_outbox_alert",
+          "to": "oncall@example.com",
+          "subject": "URGENT website enquiry from {name}",
+          "body": "{name} <{email}> wrote: {message} (ticket {ticketId}, priority {priority})"
+        }
+      ]
+    }
+  ]
+}

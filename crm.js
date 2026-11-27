@@ -310,6 +310,9 @@
   }
   root.Crm = api;
 
+  // Other pages (index.html) load this file only for the model; draw the CRM page only on crm.html.
+  if (typeof document === 'undefined' || !document.getElementById('chart')) return;
+
   // ---------------------------------------------------------------- user interface
 
   var SVG_NS = 'http://www.w3.org/2000/svg';
@@ -627,6 +630,13 @@
       closeConvert();
       $('convert-result').hidden = true;
       ui.tab = 'leads';
+      render();
+    });
+
+    // Records can be added from another tab (the automation rules add leads): reload them.
+    root.addEventListener('storage', function (e) {
+      if (e.key !== STORAGE_KEY && e.key !== null) return;
+      state = loadState(root.localStorage, Date.now());
       render();
     });
 

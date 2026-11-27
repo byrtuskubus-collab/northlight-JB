@@ -208,6 +208,13 @@
     render();
   });
 
+  // Tickets can be added from another tab (the website form): reload them so they are not overwritten.
+  window.addEventListener('storage', function (e) {
+    if (e.key !== STORAGE_KEY && e.key !== null) return;
+    tickets = load();
+    render();
+  });
+
   updatePreview();
   render();
   // Keep the Overdue labels current while the page stays open.

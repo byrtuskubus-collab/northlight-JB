@@ -152,6 +152,7 @@
           <li class="sep" aria-hidden="true"></li>
           <li><a href="helpdesk.html">Helpdesk</a></li>
           <li><a href="crm.html">CRM</a></li>
+          <li><a href="automation.html">Automation</a></li>
           <li><a href="troubleshoot.html">Troubleshooting</a></li>
           <li><a href="staff.html">Staff sign-in</a></li>
         </ul>
@@ -217,7 +218,7 @@
       <section id="contact" aria-labelledby="contact-title">
         <h2 id="contact-title">Contact us</h2>
         <div class="form-card">
-          <p class="small" style="margin-top:0">This is a demo with fake data. Your message is saved as a ticket in this browser's help desk storage and is not sent anywhere. All fields are required.</p>
+          <p class="small" style="margin-top:0">This is a demo with fake data. Sending the form runs the automation rules: they add a lead to the CRM and a ticket to the help desk, and a message with the word "urgent" is set to P1 and queues an alert. Everything stays in this browser and nothing is sent anywhere. All fields except company are required.</p>
 
           <div id="form-status" role="status" tabindex="-1" hidden></div>
 
@@ -237,6 +238,11 @@
                 <label for="email">Email</label>
                 <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="name@example.com" aria-describedby="err-email">
                 <p class="error" id="err-email" hidden></p>
+              </div>
+              <div class="field full">
+                <label for="company">Company (optional)</label>
+                <input id="company" name="company" autocomplete="organization" maxlength="120" placeholder="e.g. Fake Bakery" aria-describedby="err-company">
+                <p class="error" id="err-company" hidden></p>
               </div>
               <div class="field">
                 <label for="topic">Topic</label>
@@ -278,6 +284,7 @@
       <ul>
         <li><a href="helpdesk.html">Helpdesk</a></li>
         <li><a href="crm.html">CRM</a></li>
+        <li><a href="automation.html">Automation</a></li>
         <li><a href="troubleshoot.html">Troubleshooting</a></li>
         <li><a href="staff.html">Staff sign-in (learning model)</a></li>
       </ul>
@@ -285,6 +292,8 @@
     </div>
   </footer>
 
+  <script src="crm.js"></script>
+  <script src="automation.js"></script>
   <script src="contact.js"></script>
 </body>
 </html>
