@@ -3,8 +3,13 @@
 // page's own demo data (window.Staff.DEMO), so no password is written in this file.
 const { test, expect } = require('@playwright/test');
 
+// On the first visit the page prepares the demo accounts with PBKDF2 (deliberately slow hashing). On a busy
+// machine or a slow connection that can take several seconds, so wait for it instead of racing it.
+const SETUP = { timeout: 30000 };
+
 async function signIn(page, username) {
   await page.goto('staff.html');
+  await expect(page.locator('#demo-accounts table'), 'demo accounts are ready').toHaveCount(1, SETUP);
   const demo = await page.evaluate((u) => {
     const d = window.Staff.DEMO.find((x) => x.username === u);
     return { password: d.password, secret: d.secret, group: d.group };
@@ -13,12 +18,12 @@ async function signIn(page, username) {
   await page.locator('#username').fill(username);
   await page.locator('#password').fill(demo.password);
   await page.getByRole('button', { name: 'Next: one-time code' }).click();
-  await expect(page.locator('#totp-form')).toBeVisible();
+  await expect(page.locator('#totp-form')).toBeVisible(SETUP);
 
   const code = await page.evaluate((s) => window.Staff.totpAt(s, Date.now(), 6), demo.secret);
   await page.locator('#code').fill(code);
   await page.locator('#totp-form button[type=submit]').click();
-  await expect(page.locator('#session-section')).toBeVisible();
+  await expect(page.locator('#session-section')).toBeVisible(SETUP);
   return demo.group;
 }
 
