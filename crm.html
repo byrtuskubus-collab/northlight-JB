@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CRM – Northlight Studio</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <style>
+    :root { --bg:#f5f7fa; --card:#fff; --text:#1a1f2b; --muted:#4a5365; --line:#d9dee7; --brand:#1f3a7a; --link:#2b59c3; --bad:#b3261e; --ok:#1e6b2a; --warn:#b45f00; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.5; }
+    .wrap { max-width: 60rem; margin: 0 auto; padding: 1rem; }
+    a { color: var(--link); }
+    h1 { margin: .5rem 0 .25rem; }
+    h2 { font-size: 1.3rem; margin: 0 0 .75rem; }
+    h3 { font-size: 1.05rem; margin: 1rem 0 .5rem; }
+    .note { color: var(--muted); font-size: .95rem; margin: 0 0 1rem; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; margin-bottom: 1rem; }
+
+    /* chart */
+    figure { margin: 0; }
+    #chart { display: block; width: 100%; max-width: 36rem; height: auto; margin: 0 auto; }
+    #chart-table { margin-top: .5rem; }
+    details.data > summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+
+    /* tabs */
+    .tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+    .tabs button { font: inherit; min-height: 44px; padding: .4rem .9rem; border: 2px solid var(--brand); border-radius: 8px; background: #fff; color: var(--brand); cursor: pointer; font-weight: 600; }
+    .tabs button[aria-pressed="true"] { background: var(--brand); color: #fff; }
+    .count { display: inline-block; min-width: 1.4rem; margin-left: .35rem; padding: 0 .35rem; border-radius: 999px; background: rgba(127,127,127,.25); font-size: .85rem; text-align: center; }
+
+    /* forms */
+    label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: .75rem; }
+    input, select { display: block; width: 100%; min-height: 44px; margin-top: .25rem; padding: .5rem .6rem; font: inherit; font-size: 1rem; font-weight: 400; color: var(--text); background: #fff; border: 2px solid #8b94a7; border-radius: 6px; }
+    .grid { display: grid; gap: 0 1rem; grid-template-columns: 1fr; }
+    @media (min-width: 40rem) { .grid { grid-template-columns: 1fr 1fr; } }
+    button { font: inherit; }
+    .btn { min-height: 44px; padding: .5rem 1.1rem; border: 2px solid var(--brand); border-radius: 8px; background: var(--brand); color: #fff; font-weight: 600; cursor: pointer; }
+    .btn.secondary { background: #fff; color: var(--brand); }
+    .small-btn { min-height: 44px; padding: .3rem .8rem; border: 2px solid var(--link); border-radius: 6px; background: #fff; color: var(--link); font-weight: 600; cursor: pointer; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+    .errors { margin: 0 0 .75rem; padding: .5rem .75rem .5rem 1.75rem; border: 2px solid var(--bad); border-radius: 8px; background: #fff4f3; color: var(--bad); font-weight: 600; }
+    .result { border: 2px solid var(--ok); background: #f1f8f1; border-radius: 8px; padding: .6rem .9rem; margin-bottom: 1rem; }
+    .panel { border: 2px solid var(--link); border-radius: 10px; padding: 1rem; margin-bottom: 1rem; background: #f6f9ff; }
+    details.add { margin-top: 1rem; }
+    details.add > summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+
+    /* tables */
+    .tablewrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+    th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: middle; overflow-wrap: anywhere; }
+    th { color: var(--muted); font-weight: 600; }
+    td select { min-height: 44px; margin-top: 0; width: auto; }
+    .empty { color: var(--muted); margin: .25rem 0 0; }
+    .badge { display: inline-block; padding: .05rem .55rem; border-radius: 999px; font-size: .8rem; font-weight: 700; color: #fff; }
+    .badge.overdue { background: #fff; color: var(--bad); border: 1px solid var(--bad); }
+    .badge.prio-high { background: var(--bad); }
+    .badge.prio-medium { background: var(--warn); }
+    .badge.prio-low { background: var(--ok); }
+
+    /* phones: each row becomes a small card */
+    @media (max-width: 40rem) {
+      table, tbody, tr, td { display: block; width: 100%; }
+      thead { position: absolute; left: -9999px; }
+      tr { border: 1px solid var(--line); border-radius: 8px; padding: .4rem .6rem; margin-bottom: .6rem; background: #fff; }
+      td { border: 0; padding: .2rem 0; }
+      td::before { content: attr(data-label) ": "; font-weight: 600; color: var(--muted); }
+      td[data-label=""]::before { content: ""; }
+      td select { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a href="index.html">&larr; Northlight Studio</a>
+    <h1>CRM</h1>
+    <p class="note">Demo with fake data. Records are stored only in this browser (localStorage).</p>
+
+    <section class="card" aria-labelledby="chart-heading">
+      <h2 id="chart-heading">Opportunities by stage</h2>
+      <figure>
+        <svg id="chart" role="img" aria-labelledby="chart-title chart-desc" viewBox="0 0 480 260"></svg>
+      </figure>
+      <details class="data">
+        <summary>Show the numbers as a table</summary>
+        <div id="chart-table"></div>
+      </details>
+    </section>
+
+    <div class="tabs" role="group" aria-label="Record types">
+      <button type="button" id="tabbtn-leads" aria-pressed="true">Leads <span class="count" id="count-leads">0</span></button>
+      <button type="button" id="tabbtn-accounts" aria-pressed="false">Accounts <span class="count" id="count-accounts">0</span></button>
+      <button type="button" id="tabbtn-contacts" aria-pressed="false">Contacts <span class="count" id="count-contacts">0</span></button>
+      <button type="button" id="tabbtn-opportunities" aria-pressed="false">Opportunities <span class="count" id="count-opportunities">0</span></button>
+      <button type="button" id="tabbtn-cases" aria-pressed="false">Cases <span class="count" id="count-cases">0</span></button>
+    </div>
+
+    <!-- Leads -->
+    <section id="tab-leads" class="card" aria-labelledby="h-leads">
+      <h2 id="h-leads">Leads</h2>
+      <p class="note">Convert a lead to create its account, contact and opportunity in one step.</p>
+      <p id="convert-result" class="result" role="status" hidden></p>
+
+      <div id="convert-panel" class="panel" hidden>
+        <h3 id="convert-title">Convert lead</h3>
+        <ul id="convert-errors" class="errors" role="alert" hidden></ul>
+        <form id="convert-form" novalidate>
+          <div class="grid">
+            <label>Opportunity name
+              <input id="c-opp-name" maxlength="120" autocomplete="off">
+            </label>
+            <label>Amount (EUR)
+              <input id="c-amount" inputmode="decimal" autocomplete="off" placeholder="e.g. 12000">
+            </label>
+          </div>
+          <p class="note">This creates a new account (or uses the existing one with the same company name), a contact, and an opportunity at the Qualified stage.</p>
+          <button type="submit" class="btn">Convert</button>
+          <button type="button" id="convert-cancel" class="btn secondary">Cancel</button>
+        </form>
+      </div>
+
+      <div id="leads-table"></div>
+
+      <details class="add">
+        <summary>Add a lead</summary>
+        <ul id="lead-errors" class="errors" role="alert" hidden></ul>
+        <form id="lead-form" novalidate>
+          <div class="grid">
+            <label>Name <input id="l-name" autocomplete="off" maxlength="120" placeholder="e.g. Jana Novak"></label>
+            <label>Company <input id="l-company" autocomplete="off" maxlength="120" placeholder="e.g. Fake Bakery"></label>
+            <label>Email <input id="l-email" type="email" inputmode="email" autocomplete="off" maxlength="120" placeholder="name@example.com"></label>
+            <label>Source
+              <select id="l-source">
+                <option value="">Choose a source</option>
+                <option>Website</option>
+                <option>Referral</option>
+                <option>Trade show</option>
+                <option>Other</option>
+              </select>
+            </label>
+          </div>
+          <button type="submit" class="btn">Add lead</button>
+        </form>
+      </details>
+    </section>
+
+    <!-- Accounts -->
+    <section id="tab-accounts" class="card" aria-labelledby="h-accounts" hidden>
+      <h2 id="h-accounts">Accounts</h2>
+      <div id="accounts-table"></div>
+    </section>
+
+    <!-- Contacts -->
+    <section id="tab-contacts" class="card" aria-labelledby="h-contacts" hidden>
+      <h2 id="h-contacts">Contacts</h2>
+      <div id="contacts-table"></div>
+    </section>
+
+    <!-- Opportunities -->
+    <section id="tab-opportunities" class="card" aria-labelledby="h-opps" hidden>
+      <h2 id="h-opps">Opportunities</h2>
+      <div id="opportunities-table"></div>
+
+      <details class="add">
+        <summary>Add an opportunity</summary>
+        <ul id="opp-errors" class="errors" role="alert" hidden></ul>
+        <form id="opp-form" novalidate>
+          <div class="grid">
+            <label>Account <select id="o-account"></select></label>
+            <label>Name <input id="o-name" autocomplete="off" maxlength="120" placeholder="e.g. Website refresh"></label>
+            <label>Amount (EUR) <input id="o-amount" inputmode="decimal" autocomplete="off" placeholder="e.g. 8000"></label>
+            <label>Stage
+              <select id="o-stage">
+                <option>Lead</option>
+                <option>Qualified</option>
+                <option>Quote</option>
+                <option>Won</option>
+                <option>Lost</option>
+              </select>
+            </label>
+          </div>
+          <button type="submit" class="btn">Add opportunity</button>
+        </form>
+      </details>
+    </section>
+
+    <!-- Cases -->
+    <section id="tab-cases" class="card" aria-labelledby="h-cases" hidden>
+      <h2 id="h-cases">Support cases</h2>
+      <div id="cases-table"></div>
+
+      <details class="add">
+        <summary>Add a case</summary>
+        <ul id="case-errors" class="errors" role="alert" hidden></ul>
+        <form id="case-form" novalidate>
+          <div class="grid">
+            <label>Subject <input id="s-subject" autocomplete="off" maxlength="160" placeholder="e.g. Invoice PDF will not open"></label>
+            <label>Requester <input id="s-requester" autocomplete="off" maxlength="120" placeholder="e.g. Jana Novak"></label>
+            <label>Account (optional) <select id="s-account"></select></label>
+            <label>Priority
+              <select id="s-priority">
+                <option>High</option>
+                <option selected>Medium</option>
+                <option>Low</option>
+              </select>
+            </label>
+            <label>Due date and time <input id="s-due" type="datetime-local"></label>
+          </div>
+          <p class="note">The due time is filled in from the priority (High 4 hours, Medium 1 day, Low 3 days). Change it if needed.</p>
+          <button type="submit" class="btn">Add case</button>
+        </form>
+      </details>
+    </section>
+
+    <p><button type="button" id="reset" class="btn secondary">Reset demo data</button></p>
+  </div>
+
+  <script src="crm.js"></script>
+</body>
+</html>
