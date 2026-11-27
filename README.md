@@ -6,7 +6,7 @@ There are no frameworks, no dependencies and no build step. The site is plain st
 
 ## Structure
 
-- `index.html` is the home page.
+- `index.html` is the home page: header with links to the other pages, three services, a four-question FAQ (with matching FAQPage JSON-LD) and a contact form. `contact.js` validates the form and, when it is sent, adds a ticket to the help desk's localStorage list (demo only, nothing is sent anywhere). `images/` holds the SVG logo and service pictures. No outside scripts, fonts or images.
 - `helpdesk.html`, `helpdesk.js`, `helpdesk.css` are a demo helpdesk. Tickets have a priority P1 to P3 with a response target, a status and an Overdue label. They are saved in the browser's localStorage and the data is fake.
 - `troubleshoot.html` is a click-through decision tree for "no internet".
 - `staff.html`, `staff.js` are a **learning model** of staff sign-in: six fake users in Design, Sales and IT, a password hashed with the browser's Web Crypto API (PBKDF2-SHA-256), then a time-based one-time code (TOTP, RFC 6238). Only IT may open the admin section, where Joiner and Leaver buttons add and disable accounts. A leaver cannot sign in. Everything is stored in localStorage, so it is not real security. The page has a "Demo helper" with the fake passwords and a stand-in authenticator.
@@ -28,6 +28,7 @@ node tools/net-doctor.js         # router -> 1.1.1.1 -> website name; names the 
 node tools/net-doctor.js github.com   # use another website name
 node tools/test.js               # tests, using fake command output
 node tests/staff.test.js         # tests for staff.js
+node tests/contact.test.js       # tests for the contact form and the SEO checks on index.html
 ```
 
 Each check prints PASS or FAIL (SKIP when it cannot be read). The scripts exit with code 1 if anything fails.

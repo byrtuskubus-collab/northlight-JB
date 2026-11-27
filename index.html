@@ -3,50 +3,286 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Northlight Studio</title>
-  <meta name="description" content="Northlight Studio is a 25-person design studio.">
+  <title>Northlight Studio | Brand, Digital and Print Design</title>
+  <meta name="description" content="Northlight Studio is a 25-person design studio. We make brand, digital and print design. Read our FAQ or send us a message.">
+  <link rel="canonical" href="https://byrtuskubus-collab.github.io/northlight-JB/">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#1f3a7a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Northlight Studio | Brand, Digital and Print Design">
+  <meta property="og:description" content="Northlight Studio is a 25-person design studio. We make brand, digital and print design.">
+  <meta property="og:url" content="https://byrtuskubus-collab.github.io/northlight-JB/">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How big is the studio?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Northlight Studio is a design studio of 25 people. We work in small project teams, so every client has a dedicated team."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What kind of projects do you take on?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We take on brand identity, digital design and print projects for small and medium organisations."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does a project take?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Small projects usually take two to four weeks. Larger projects take two to three months. We give you a timeline after the first call."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I start a project?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Send us a message with the contact form on this page. Tell us what you need and how soon you need a reply. Your message becomes a ticket in our help desk with a response target."
+        }
+      }
+    ]
+  }
+  </script>
+
   <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      color: #1a1f2b;
-      background: #f5f7fa;
+    :root {
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #1a1f2b;
+      --muted: #4a5365;
+      --line: #d9dee7;
+      --brand: #1f3a7a;
+      --accent: #ffd36b;
+      --link: #2b59c3;
+      --bad: #b3261e;
+      --ok: #1e6b2a;
     }
-    main {
-      max-width: 40rem;
-      padding: 2rem 1rem;
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--link); }
+    [hidden] { display: none !important; }
+    .wrap { max-width: 60rem; margin: 0 auto; padding: 0 1rem; }
+    .skip { position: absolute; left: -999px; top: 0; background: var(--accent); color: var(--text); padding: .5rem 1rem; z-index: 10; }
+    .skip:focus { left: 0; }
+
+    /* header */
+    .site-header { background: var(--brand); color: #fff; }
+    .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1.5rem; padding-top: .5rem; padding-bottom: .5rem; }
+    .brand { display: flex; align-items: center; gap: .6rem; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.15rem; min-height: 44px; }
+    .brand img { width: 36px; height: 36px; }
+    .site-header nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 .25rem; }
+    .site-header nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .6rem; color: #fff; text-decoration: none; border-radius: 6px; }
+    .site-header nav a:hover { background: rgba(255, 255, 255, .15); text-decoration: underline; }
+    .sep { align-self: center; width: 1px; height: 1.5rem; background: rgba(255, 255, 255, .4); margin: 0 .25rem; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid var(--accent); outline-offset: 2px;
     }
-    h1 {
-      font-size: 2.5rem;
-      margin: 0 0 1rem;
-    }
-    p {
-      font-size: 1.125rem;
-      line-height: 1.6;
-      margin: 0;
-    }
-    .links {
-      margin-top: 1.5rem;
-    }
-    .links a {
-      color: #2b59c3;
-    }
+    main a:focus-visible, main button:focus-visible, main input:focus-visible, main select:focus-visible, main textarea:focus-visible, main summary:focus-visible, main [tabindex]:focus-visible { outline-color: var(--link); }
+
+    /* hero */
+    .hero { padding: 2.5rem 0 1.5rem; }
+    h1 { font-size: clamp(1.9rem, 6vw, 3rem); line-height: 1.15; margin: 0 0 1rem; }
+    .lead { font-size: 1.15rem; max-width: 40rem; margin: 0 0 1.5rem; color: var(--muted); }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .5rem 1.25rem; font: inherit; font-weight: 600; border: 2px solid var(--brand); border-radius: 8px; background: var(--brand); color: #fff; cursor: pointer; text-decoration: none; }
+    .button:hover { background: #162b5c; }
+
+    section { padding: 1.5rem 0; }
+    h2 { font-size: 1.6rem; margin: 0 0 1rem; }
+    h3 { font-size: 1.2rem; margin: .75rem 0 .5rem; }
+
+    /* services */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 0; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .card .body { padding: 0 1rem 1rem; }
+    .card p { margin: 0; color: var(--muted); }
+
+    /* faq */
+    details { background: var(--card); border: 1px solid var(--line); border-radius: 8px; margin-bottom: .6rem; }
+    summary { cursor: pointer; font-weight: 600; padding: .75rem 1rem; min-height: 44px; }
+    details p { margin: 0; padding: 0 1rem 1rem; color: var(--muted); }
+
+    /* contact form */
+    .form-card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; }
+    .grid { display: grid; gap: 0 1rem; grid-template-columns: 1fr; }
+    @media (min-width: 40rem) { .grid { grid-template-columns: 1fr 1fr; } .grid .full { grid-column: 1 / -1; } }
+    .field { margin-bottom: 1rem; }
+    label { display: block; font-weight: 600; margin-bottom: .25rem; }
+    input, select, textarea { display: block; width: 100%; min-height: 44px; padding: .55rem .65rem; font: inherit; font-size: 1rem; color: var(--text); background: #fff; border: 2px solid #8b94a7; border-radius: 6px; }
+    textarea { min-height: 8rem; resize: vertical; }
+    [aria-invalid="true"] { border-color: var(--bad); }
+    .error { color: var(--bad); font-weight: 600; margin: .3rem 0 0; font-size: .95rem; }
+    .hint, .small { color: var(--muted); font-size: .9rem; margin: .25rem 0 0; }
+    #error-summary { border: 2px solid var(--bad); background: #fff4f3; border-radius: 8px; padding: .75rem 1rem; margin-bottom: 1rem; }
+    #error-summary p { margin: 0 0 .25rem; font-weight: 700; color: var(--bad); }
+    #error-summary ul { margin: 0; padding-left: 1.25rem; }
+    #form-status { border: 2px solid var(--ok); background: #f1f8f1; border-radius: 8px; padding: .75rem 1rem; margin-bottom: 1rem; }
+    #form-status p { margin: 0; }
+
+    footer { margin-top: 1.5rem; padding: 1.5rem 0 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+    footer ul { list-style: none; margin: 0 0 .75rem; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+    footer a { display: inline-flex; align-items: center; min-height: 44px; }
   </style>
 </head>
-<body>
-  <main>
-    <h1>Northlight Studio</h1>
-    <p>
-      We are a design studio of 25 people. We work with clients on brand,
-      digital and print projects, and we aim to make each one clear and
-      considered.
-    </p>
-    <p class="links"><a href="helpdesk.html">Open the helpdesk</a></p>
-    <p class="links"><a href="troubleshoot.html">Troubleshoot: no internet</a></p>
-    <p class="links"><a href="staff.html">Staff sign-in (learning model)</a></p>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" width="36" height="36" alt="Northlight logo: a sun rising over a blue square">
+        <span>Northlight Studio</span>
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li class="sep" aria-hidden="true"></li>
+          <li><a href="helpdesk.html">Helpdesk</a></li>
+          <li><a href="troubleshoot.html">Troubleshooting</a></li>
+          <li><a href="staff.html">Staff sign-in</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <section class="hero" aria-labelledby="page-title">
+        <h1 id="page-title">Northlight Studio: design that is clear and considered</h1>
+        <p class="lead">We are a design studio of 25 people. We work with clients on brand, digital and print projects, and we aim to make each one clear and considered.</p>
+        <a class="button" href="#contact">Start a project</a>
+      </section>
+
+      <section id="services" aria-labelledby="services-title">
+        <h2 id="services-title">Our services</h2>
+        <ul class="cards">
+          <li class="card">
+            <img src="images/service-brand.svg" width="320" height="180" loading="lazy" alt="Illustration of a blue circle, a yellow square and a white triangle, standing for brand identity">
+            <div class="body">
+              <h3>Brand identity</h3>
+              <p>Names, logos, colours and guidelines that make your organisation easy to recognise.</p>
+            </div>
+          </li>
+          <li class="card">
+            <img src="images/service-digital.svg" width="320" height="180" loading="lazy" alt="Illustration of a browser window with a headline, text lines and a yellow image block, standing for digital design">
+            <div class="body">
+              <h3>Digital design</h3>
+              <p>Websites and apps that are simple to use, fast to load and work well on phones.</p>
+            </div>
+          </li>
+          <li class="card">
+            <img src="images/service-print.svg" width="320" height="180" loading="lazy" alt="Illustration of a printed sheet and a yellow package, standing for print and packaging">
+            <div class="body">
+              <h3>Print and packaging</h3>
+              <p>Brochures, posters and packaging that look as good in your hands as on screen.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <details>
+          <summary>How big is the studio?</summary>
+          <p>Northlight Studio is a design studio of 25 people. We work in small project teams, so every client has a dedicated team.</p>
+        </details>
+        <details>
+          <summary>What kind of projects do you take on?</summary>
+          <p>We take on brand identity, digital design and print projects for small and medium organisations.</p>
+        </details>
+        <details>
+          <summary>How long does a project take?</summary>
+          <p>Small projects usually take two to four weeks. Larger projects take two to three months. We give you a timeline after the first call.</p>
+        </details>
+        <details>
+          <summary>How do I start a project?</summary>
+          <p>Send us a message with the contact form on this page. Tell us what you need and how soon you need a reply. Your message becomes a ticket in our help desk with a response target.</p>
+        </details>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact us</h2>
+        <div class="form-card">
+          <p class="small" style="margin-top:0">This is a demo with fake data. Your message is saved as a ticket in this browser's help desk storage and is not sent anywhere. All fields are required.</p>
+
+          <div id="form-status" role="status" tabindex="-1" hidden></div>
+
+          <div id="error-summary" role="alert" tabindex="-1" hidden>
+            <p id="error-title"></p>
+            <ul id="error-list"></ul>
+          </div>
+
+          <form id="contact-form" novalidate>
+            <div class="grid">
+              <div class="field">
+                <label for="name">Name</label>
+                <input id="name" name="name" autocomplete="name" maxlength="120" placeholder="e.g. Jana Novak" aria-describedby="err-name">
+                <p class="error" id="err-name" hidden></p>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="name@example.com" aria-describedby="err-email">
+                <p class="error" id="err-email" hidden></p>
+              </div>
+              <div class="field">
+                <label for="topic">Topic</label>
+                <select id="topic" name="topic" aria-describedby="err-topic">
+                  <option value="">Choose a topic</option>
+                  <option value="brand">Brand identity</option>
+                  <option value="digital">Digital design</option>
+                  <option value="print">Print and packaging</option>
+                  <option value="other">Something else</option>
+                </select>
+                <p class="error" id="err-topic" hidden></p>
+              </div>
+              <div class="field">
+                <label for="urgency">How soon do you need a reply?</label>
+                <select id="urgency" name="urgency" aria-describedby="err-urgency">
+                  <option value="">Choose one</option>
+                  <option value="1">No rush</option>
+                  <option value="2">This week</option>
+                  <option value="3">Urgent</option>
+                </select>
+                <p class="error" id="err-urgency" hidden></p>
+              </div>
+              <div class="field full">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" aria-describedby="message-count err-message" placeholder="Tell us a little about your project."></textarea>
+                <p class="hint" id="message-count">0 / 180 characters</p>
+                <p class="error" id="err-message" hidden></p>
+              </div>
+            </div>
+            <button class="button" type="submit">Send message</button>
+          </form>
+        </div>
+      </section>
+    </div>
   </main>
+
+  <footer>
+    <div class="wrap">
+      <ul>
+        <li><a href="helpdesk.html">Helpdesk</a></li>
+        <li><a href="troubleshoot.html">Troubleshooting</a></li>
+        <li><a href="staff.html">Staff sign-in (learning model)</a></li>
+      </ul>
+      <p>Northlight Studio is a fictional studio. All names, texts and data on this site are fake.</p>
+    </div>
+  </footer>
+
+  <script src="contact.js"></script>
 </body>
 </html>
