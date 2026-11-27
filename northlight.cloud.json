@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "description": "Cloud resources planned for the Northlight Studio website. This file only describes them: nothing is created from it. Checked by tools/check-cloud.js.",
+  "resources": [
+    {
+      "type": "resourceGroup",
+      "name": "rg-northlight-prod-weu",
+      "location": "westeurope",
+      "tags": {
+        "owner": "it-team@example.com",
+        "env": "prod",
+        "cost-center": "CC-1001"
+      }
+    },
+    {
+      "type": "webApp",
+      "name": "app-northlight-prod-weu",
+      "resourceGroup": "rg-northlight-prod-weu",
+      "tags": {
+        "owner": "it-team@example.com",
+        "env": "prod",
+        "cost-center": "CC-1001"
+      },
+      "properties": {
+        "runtime": "static",
+        "httpsOnly": true
+      }
+    },
+    {
+      "type": "storageAccount",
+      "name": "stnorthlightprodweu",
+      "resourceGroup": "rg-northlight-prod-weu",
+      "tags": {
+        "owner": "it-team@example.com",
+        "env": "prod",
+        "cost-center": "CC-1001"
+      },
+      "properties": {
+        "sku": "Standard_LRS",
+        "minimumTlsVersion": "TLS1_2",
+        "allowBlobPublicAccess": false
+      }
+    }
+  ]
+}

@@ -133,6 +133,8 @@
     footer { margin-top: 1.5rem; padding: 1.5rem 0 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
     footer ul { list-style: none; margin: 0 0 .75rem; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
     footer a { display: inline-flex; align-items: center; min-height: 44px; }
+    footer .export { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: .75rem 0 .25rem; }
+    footer .small { margin: .25rem 0; }
   </style>
 </head>
 <body id="top">
@@ -289,11 +291,19 @@
         <li><a href="staff.html">Staff sign-in (learning model)</a></li>
       </ul>
       <p>Northlight Studio is a fictional studio. All names, texts and data on this site are fake.</p>
+      <p class="export">
+        <button type="button" class="button" id="export-data">Export all data</button>
+        <span id="export-status" role="status"></span>
+      </p>
+      <p class="small">The export is one JSON file with everything the demo pages saved in this browser, including the fake staff accounts' password hashes and one-time-code secrets. Treat it like a password file.</p>
+      <p class="small" id="app-version" hidden></p>
     </div>
   </footer>
 
   <script src="crm.js"></script>
   <script src="automation.js"></script>
   <script src="contact.js"></script>
+  <script src="config.js"></script>
+  <script src="export.js"></script>
 </body>
 </html>
